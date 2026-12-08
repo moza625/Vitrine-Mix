@@ -1,1 +1,59 @@
 
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>VITRINE MIX | Central de Divulgação</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#e7b84b;--gold2:#ffdf86;--txt:#f7f4ec;--muted:#aaa397;--line:#393329;--green:#79c58a;--red:#e06b5d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38280c 0,transparent 34%),var(--bg);color:var(--txt);font:15px/1.45 system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line);padding:12px 16px;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:22px}.brand b{font-size:18px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.layout{display:flex;min-height:calc(100vh - 67px)}aside{width:235px;padding:12px;border-right:1px solid var(--line);background:#0c0c0c;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:#d8d1c4;border:0;border-radius:9px;padding:11px 12px;margin:2px 0;cursor:pointer;font-size:14px}
+nav button.active,nav button:hover{background:#2a2110;color:var(--gold2);outline:1px solid #6d5525}.group{font-size:10px;color:#887b63;letter-spacing:1.5px;padding:16px 12px 5px}
+main{flex:1;max-width:1400px;margin:auto;padding:22px;width:100%}.page{display:none}.page.active{display:block}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}h1{font-size:25px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}p{color:var(--muted);margin:5px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px;min-width:0}
+.metric{font-size:25px;font-weight:750;color:var(--gold2);margin-top:5px}.label{font-size:12px;color:var(--muted)}.muted{font-size:12px;color:var(--muted)}
+.btn{border:1px solid #846626;background:linear-gradient(135deg,#eac45e,#b88725);color:#17120a;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700}
+.btn:hover{filter:brightness(1.1)}.btn.secondary{background:#24211a;color:var(--gold2);border-color:#5e4b25}.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line)}.btn.danger{background:#381b19;color:#ffb4aa;border-color:#7d3932}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0d0d0d;color:var(--txt);border:1px solid #494235;border-radius:8px;padding:10px;font:inherit;min-width:0}textarea{min-height:100px;resize:vertical}input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:590px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{color:var(--gold2)}
+.tag{display:inline-block;border:1px solid #695329;color:var(--gold2);border-radius:20px;padding:3px 8px;font-size:11px}.notice{background:#2b2415;border:1px solid #705a2c;padding:11px;border-radius:10px;color:#e9d7aa;font-size:12px;margin:10px 0}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{display:block;margin-bottom:4px}.empty{color:var(--muted);text-align:center;padding:22px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick .btn{min-height:68px;flex-direction:column}
+.kpi{display:flex;justify-content:space-between;gap:8px;align-items:center}.bar{height:8px;background:#302b22;border-radius:10px;overflow:hidden;margin:7px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#a97922,var(--gold2));width:0}
+footer{text-align:center;color:#766d5e;font-size:11px;padding:22px}
+@media(max-width:900px){.layout{display:block}aside{width:100%;padding:7px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:67px;z-index:8}nav{display:flex;gap:5px;min-width:max-content}nav .group{display:none}nav button{width:auto;white-space:nowrap;padding:9px 11px}main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid.two,.grid.three,.form{grid-template-columns:1fr}.field.full{grid-column:auto}.quick{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}.card{padding:12px}.metric{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">V</div><div><b>VITRINE MIX</b><small>VOCÊ PROCURA, A GENTE ENCONTRA!</small></div></div></header>
+<div class="layout">
+<aside><nav id="nav">
+<div class="group">CENTRAL</div>
+<button class="active" data-page="home">⌂ Visão geral</button><button data-page="finder">🔥 Achador de produtos</button><button data-page="products">▣ Produtos</button><button data-page="studio">▶ Estúdio de vídeos</button><button data-page="captions">✎ Legendas e hashtags</button><button data-page="links">↗ Links afiliados</button><button data-page="calendar">▦ Calendário</button>
+<div class="group">ANÁLISE</div><button data-page="channels">◎ Redes sociais</button><button data-page="results">▥ Resultados</button><button data-page="reports">▤ Relatórios</button><div class="group">SISTEMA</div><button data-page="settings">⚙ Backup e configurações</button>
+</nav></aside>
+<main>
+<section id="home" class="page active">
+<div class="topline"><div><h1>Painel de operações</h1><p>Produtos, vídeos, divulgação e resultados em um só lugar.</p></div><span class="tag" id="today"></span></div>
+<div class="grid">
+<div class="card"><div class="label">Produtos</div><div class="metric" id="mProducts">0</div></div><div class="card"><div class="label">Conteúdos</div><div class="metric" id="mVideos">0</div></div><div class="card"><div class="label">Cliques registrados</div><div class="metric" id="mClicks">0</div></div><div class="card"><div class="label">Comissões</div><div class="metric" id="mMoney">R$ 0,00</div></div>
+</div>
+<div class="grid two"><div class="card"><h2>Comece por aqui</h2><div class="quick"><button class="btn secondary" data-go="finder">🔥 Pesquisar produto</button><button class="btn secondary" data-go="products">＋ Cadastrar produto</button><button class="btn secondary" data-go="studio">▶ Criar roteiro</button><button class="btn secondary" data-go="captions">✎ Gerar legenda</button></div></div><div class="card"><h2>Próximas publicações</h2><div id="homeAgenda" class="muted"></div></div></div>
+<div class="grid two"><div class="card"><h2>Produtos recentes</h2><div id="homeProducts"></div></div><div class="card"><h2>Fluxo da central</h2><div class="item">1. Pesquise uma oportunidade.</div><div class="item">2. Salve o produto no catálogo.</div><div class="item">3. Crie roteiro, legenda e hashtags.</div><div class="item">4. Guarde o link e planeje a publicação.</div><div class="item">5. Registre os resultados.</div></div></div>
+<div class="notice">Seus registros ficam neste navegador. Faça backup regularmente. Pesquisas abrem fontes externas para conferência; não há coleta automática de vendas ou publicação automática nesta versão.</div>
+</section>
+
+<section id="finder" class="page">
+<div class="topline"><div><h1>🔥 Achador de produtos</h1><p>Pesquise oportunidades e envie produtos diretamente para seu catálogo.</p></div></div>
+<div class="card"><h2>Pesquisar na web</h2><div class="form"><div class="field"><label>Produto ou palavra-chave</label><input id="fQuery" placeholder="Ex.: mini projetor, organizador, camiseta"></div><div class="field"><label>Categoria</label><select id="fCategory"><option>Todas</option><option>Tecnologia</option><option>Casa</option><option>Moda</option><option>Beleza</option><option>Fitness</option><option>Outros</option></select></div><div class="field"><label>Onde pesquisar</label><select id="fSource"><option>Google</option><option>Shopee</option><option>TikTok</option><option>Google Trends</option><option>YouTube</option></select></div></div><div class="actions"><button class="btn" data-action="search">Pesquisar oportunidades ↗</button><button class="btn secondary" data-action="save-idea">Salvar ideia aqui</button></div><div class="notice">A pesquisa abre resultados públicos em outra aba. Confira avaliações, vendas, comissão, preço, estoque e prazo antes de escolher.</div></div>
+<div class="grid two"><div class="card"><h2>Atalhos de tendências</h2><div class="actions"><button class="btn secondary" data-search="produtos mais vendidos Shopee Brasil">Mais vendidos Shopee</button><button class="btn secondary" data-search="produtos em alta TikTok Brasil">Em alta no TikTok</button><button class="btn secondary" data-search="Google Trends produtos Brasil">Google Trends</button><button class="btn secondary" data-search="produtos tendência para afiliados Brasil">Tendências afiliados</button></div></div><div class="card"><h2>O que avaliar</h2><div class="item">⭐ Avaliações e reputação do vendedor</div><div class="item">📦 Vendas e disponibilidade</div><div class="item">💰 Preço e comissão</div><div class="item">🎥 Facilidade de demonstrar em vídeo</div></div></div>
+<div class="card"><h2>Ideias salvas</h2><div id="ideaList"></div></div>
+</section>
