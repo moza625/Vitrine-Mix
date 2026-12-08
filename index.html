@@ -82,6 +82,33 @@ document.querySelectorAll('[id]').forEach(el => {
 });
 const KEY='VITRINE_MIX_CENTRAL_V1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"content":[],"copies":[],"links":[],"agenda":[],"stats":[],"ideas":[]}');
+// REFERÊNCIAS EXPLÍCITAS DOS ELEMENTOS HTML
+const ids = [
+'pName','pId','pCat','pPrice','pRate','pLink','pPotential','pNotes',
+'productFormTitle','cTitle','cType','cPlatform','cStatus','cFile','cNotes',
+'copyProduct','copyStyle','copyArea','lUrl','lProduct','lSource','lSub',
+'aTitle','aDate','aPlatform','aStatus','sProduct','sPlatform','sViews',
+'sClicks','sSales','sMoney','mProducts','mContent','mClicks','mCommission',
+'today','productList','contentList','copyList','linkList','agendaList',
+'upcoming','ideas','statsList','rViews','rClicks','rSales','rMoney',
+'reportProducts'
+];
+
+const elements = {};
+ids.forEach(id => {
+  elements[id] = document.getElementById(id);
+});
+
+const {
+pName,pId,pCat,pPrice,pRate,pLink,pPotential,pNotes,
+productFormTitle,cTitle,cType,cPlatform,cStatus,cFile,cNotes,
+copyProduct,copyStyle,copyArea,lUrl,lProduct,lSource,lSub,
+aTitle,aDate,aPlatform,aStatus,sProduct,sPlatform,sViews,
+sClicks,sSales,sMoney,mProducts,mContent,mClicks,mCommission,
+today,productList,contentList,copyList,linkList,agendaList,
+upcoming,ideas,statsList,rViews,rClicks,rSales,rMoney,
+reportProducts
+} = elements;
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
