@@ -150,9 +150,10 @@ function copySaved(id){let x=db.copies.find(x=>x.id===id);if(x){go('copy');copyA
 function toggleAgenda(id){let x=db.agenda.find(x=>x.id===id);if(x)x.status=x.status==='Publicado'?'Planejado':'Publicado';persist()}
 function ideaToProduct(id){let x=db.ideas.find(x=>x.id===id);if(!x)return;go('products');pName.value=x.name;pCat.value=x.cat==='Todas'?'Outros':x.cat;productFormTitle.textContent='Cadastrar oportunidade salva'}
 render();
-<script>
+
 window.addEventListener('error', function(e) {
   alert('ERRO NO VITRINE MIX: ' + e.message + ' | Linha: ' + e.lineno);
 });
 </script>
-</body></html>
+</body>
+</html>
