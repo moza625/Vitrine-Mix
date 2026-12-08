@@ -149,11 +149,13 @@ function copyVal(s){let t=decodeURIComponent(s);navigator.clipboard?.writeText(t
 function copySaved(id){let x=db.copies.find(x=>x.id===id);if(x){go('copy');copyArea.value=x.text}}
 function toggleAgenda(id){let x=db.agenda.find(x=>x.id===id);if(x)x.status=x.status==='Publicado'?'Planejado':'Publicado';persist()}
 function ideaToProduct(id){let x=db.ideas.find(x=>x.id===id);if(!x)return;go('products');pName.value=x.name;pCat.value=x.cat==='Todas'?'Outros':x.cat;productFormTitle.textContent='Cadastrar oportunidade salva'}
-render();
-
 window.addEventListener('error', function(e) {
-  alert('ERRO NO VITRINE MIX: ' + e.message + ' | Linha: ' + e.lineno);
+  alert('ERRO: ' + e.message + ' | Linha: ' + e.lineno);
 });
-</script>
-</body>
-</html>
+
+try {
+  render();
+  alert('VITRINE MIX: sistema iniciado!');
+} catch (erro) {
+  alert('FALHA AO INICIAR: ' + erro.message);
+}
