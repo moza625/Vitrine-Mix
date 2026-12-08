@@ -96,7 +96,6 @@ const ids = [
 'upcoming','ideas','statsList','rViews','rClicks','rSales','rMoney',
 'reportProducts'
 ];
-
 const elements = {};
 ids.forEach(id => {
   elements[id] = document.getElementById(id);
@@ -155,7 +154,6 @@ function ideaToProduct(id){let x=db.ideas.find(x=>x.id===id);if(!x)return;go('pr
 window.addEventListener('error', function(e) {
   alert('ERRO: ' + e.message + ' | Linha: ' + e.lineno);
 });
-
 try {
   render();
   alert('VITRINE MIX: sistema iniciado!');
