@@ -70,7 +70,15 @@ main{flex:1;max-width:1250px;margin:auto;padding:23px;width:100%}.page{display:n
 <section id="settings" class="page"><div class="topline"><div><h1>Configurações e backup</h1><p>Proteja seus cadastros e personalize sua central.</p></div></div><div class="card"><h2>Dados e segurança</h2><p>Os dados ficam salvos localmente neste navegador e aparelho.</p><div class="actions"><button class="btn" onclick="backup()">Baixar backup JSON</button><label class="btn secondary" for="restoreFile">Restaurar backup</label><input id="restoreFile" type="file" accept="application/json" style="display:none" onchange="restore(event)"><button class="btn danger" onclick="clearAll()">Apagar todos os dados</button></div></div><div class="card"><h2>Sobre as automações</h2><p>Esta versão executa cadastros, organização, geração de legendas, pesquisas externas, planejamento, registros e exportações. Agendamento/publicação automática, coleta automática de vendas e detecção de viralização exigem integrações oficiais e acesso autorizado; não simulamos essas conexões.</p></div></section>
 <footer>VITRINE MIX · Central de divulgação · Seus dados ficam neste navegador</footer>
 </main></div>
-<script>
+<script>// Compatibilidade dos campos HTML com o JavaScript
+document.querySelectorAll('[id]').forEach(el => {
+  if (!(el.id in window)) {
+    Object.defineProperty(window, el.id, {
+      configurable: true,
+      get: () => document.getElementById(el.id)
+    });
+  }
+});
 const KEY='VITRINE_MIX_CENTRAL_V1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"content":[],"copies":[],"links":[],"agenda":[],"stats":[],"ideas":[]}');
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
