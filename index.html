@@ -839,7 +839,7 @@ const EMPTY_DB = {
 function loadDB(){
  try{
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-  if(!saved || typeof saved !== 'object') return structuredClone(EMPTY_DB);
+  if(!saved || typeof saved !== 'object') return JSON.parse(JSON.stringify(EMPTY_DB))
 
   return {
    products:Array.isArray(saved.products)?saved.products:[],
@@ -853,8 +853,8 @@ function loadDB(){
  }catch(error){
   console.error('Erro ao carregar dados:',error);
   alert('Não foi possível ler os dados salvos. Os dados antigos não serão apagados automaticamente.');
-  return structuredClone(EMPTY_DB);
- }
+  return 
+ }JSON.parse(JSON.stringify(EMPTY_DB))
 }
 
 let db = loadDB();
